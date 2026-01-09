@@ -1,6 +1,6 @@
-require 'factory_girl'
+require 'factory_bot'
 
-FactoryGirl.define do
+FactoryBot.define do
   factory :user, class: CASino::User do
     authenticator 'test'
     sequence(:username) do |n|

@@ -1,6 +1,6 @@
-require 'factory_girl'
+require 'factory_bot'
 
-FactoryGirl.define do
+FactoryBot.define do
   factory :service_ticket, class: CASino::ServiceTicket do
     ticket_granting_ticket
     sequence :ticket do |n|
