@@ -30,7 +30,9 @@ describe CASino::SessionsController do
 
   describe 'GET "logout"' do
     it 'calls the process method of the Logout processor' do
-      CASino::LogoutProcessor.any_instance.should_receive(:process) do |params, cookies, user_agent|
+      processor = double('processor')
+      CASino::LogoutProcessor.should_receive(:new).and_return(processor)
+      processor.should_receive(:process) do |params, cookies, user_agent|
         params.should == controller.params
         cookies.should == controller.cookies
         user_agent.should == request.user_agent
@@ -52,7 +54,9 @@ describe CASino::SessionsController do
     let(:tgt) { 'TGT-foobar' }
     it 'calls the process method of the SessionOverview processor' do
       request.cookies[:tgt] = tgt
-      CASino::SessionDestroyerProcessor.any_instance.should_receive(:process) do |params, cookies, user_agent|
+      processor = double('processor')
+      CASino::SessionDestroyerProcessor.should_receive(:new).and_return(processor)
+      processor.should_receive(:process) do |params, cookies, user_agent|
         params[:id].should == id
         cookies[:tgt].should == tgt
         user_agent.should == request.user_agent

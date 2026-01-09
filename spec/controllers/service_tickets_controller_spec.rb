@@ -6,7 +6,9 @@ describe CASino::ServiceTicketsController do
   describe 'GET "validate"' do
     let(:params) { { service: 'https://www.example.com/' } }
     it 'calls the process method of the LegacyValidator' do
-      CASino::LegacyValidatorProcessor.any_instance.should_receive(:process).with(kind_of(Hash)) do |params|
+      processor = double('processor')
+      CASino::LegacyValidatorProcessor.should_receive(:new).and_return(processor)
+      processor.should_receive(:process) do |params|
         params.should == controller.params
         controller.render nothing: true
       end
@@ -17,7 +19,9 @@ describe CASino::ServiceTicketsController do
   describe 'GET "serviceValidate"' do
     let(:params) { { service: 'https://www.example.com/' } }
     it 'calls the process method of the LegacyValidator' do
-      CASino::ServiceTicketValidatorProcessor.any_instance.should_receive(:process).with(kind_of(Hash)) do |params|
+      processor = double('processor')
+      CASino::ServiceTicketValidatorProcessor.should_receive(:new).and_return(processor)
+      processor.should_receive(:process) do |params|
         params.should == controller.params
         controller.render nothing: true
       end

@@ -50,11 +50,16 @@ describe CASino::API::V1::TicketsController do
     context "with a valid TGT" do
 
       before do
-        CASino::API::ServiceTicketProviderProcessor.any_instance.should_receive(:process).with('TGT-valid', kind_of(Hash), request.user_agent) do |ticket, params|
+        processor = double('processor')
+        CASino::API::ServiceTicketProviderProcessor.should_receive(:new).and_return(processor)
+        processor.should_receive(:process) do |ticket, params, user_agent|
+          ticket.should == 'TGT-valid'
           params.should == controller.params
+          user_agent.should == request.user_agent
           @controller.granted_service_ticket_via_api 'ST-1-VALIDSERVICETICKET'
         end
-        post :update, id: 'TGT-valid', service: 'http://example.org/'      end
+        post :update, id: 'TGT-valid', service: 'http://example.org/'
+      end
 
       subject { response }
 
@@ -65,11 +70,16 @@ describe CASino::API::V1::TicketsController do
     context "with an invalid TGT" do
 
       before do
-        CASino::API::ServiceTicketProviderProcessor.any_instance.should_receive(:process).with('TGT-invalid', kind_of(Hash), request.user_agent) do |ticket, params|
+        processor = double('processor')
+        CASino::API::ServiceTicketProviderProcessor.should_receive(:new).and_return(processor)
+        processor.should_receive(:process) do |ticket, params, user_agent|
+          ticket.should == 'TGT-invalid'
           params.should == controller.params
+          user_agent.should == request.user_agent
           @controller.invalid_ticket_granting_ticket_via_api
         end
-        post :update, id: 'TGT-invalid', service: 'http://example.org/'      end
+        post :update, id: 'TGT-invalid', service: 'http://example.org/'
+      end
 
       subject { response }
 
@@ -80,11 +90,16 @@ describe CASino::API::V1::TicketsController do
     context "without a service" do
 
       before do
-        CASino::API::ServiceTicketProviderProcessor.any_instance.should_receive(:process).with('TGT-valid', kind_of(Hash), request.user_agent) do |ticket, params|
+        processor = double('processor')
+        CASino::API::ServiceTicketProviderProcessor.should_receive(:new).and_return(processor)
+        processor.should_receive(:process) do |ticket, params, user_agent|
+          ticket.should == 'TGT-valid'
           params.should == controller.params
+          user_agent.should == request.user_agent
           @controller.no_service_provided_via_api
         end
-        post :update, id:'TGT-valid'      end
+        post :update, id:'TGT-valid'
+      end
 
       subject { response }
 
@@ -95,10 +110,15 @@ describe CASino::API::V1::TicketsController do
 
   describe "DELETE /cas/v1/tickets/TGT-fdsjfsdfjkalfewrihfdhfaie" do
      before do
-      CASino::API::LogoutProcessor.any_instance.should_receive(:process).with('TGT-fdsjfsdfjkalfewrihfdhfaie', request.user_agent) do
+      processor = double('processor')
+      CASino::API::LogoutProcessor.should_receive(:new).and_return(processor)
+      processor.should_receive(:process) do |ticket, user_agent|
+        ticket.should == 'TGT-fdsjfsdfjkalfewrihfdhfaie'
+        user_agent.should == request.user_agent
         @controller.user_logged_out_via_api
       end
-      post :destroy, id: 'TGT-fdsjfsdfjkalfewrihfdhfaie'    end
+      post :destroy, id: 'TGT-fdsjfsdfjkalfewrihfdhfaie'
+    end
 
     subject { response }
 

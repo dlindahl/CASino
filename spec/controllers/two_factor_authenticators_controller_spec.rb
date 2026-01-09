@@ -24,7 +24,9 @@ describe CASino::TwoFactorAuthenticatorsController do
     let(:tgt) { 'TGT-foobar' }
     it 'calls the process method of the TwoFactorAuthenticatorDestroyer processor' do
       request.cookies[:tgt] = tgt
-      CASino::TwoFactorAuthenticatorDestroyerProcessor.any_instance.should_receive(:process) do |params, cookies, user_agent|
+      processor = double('processor')
+      CASino::TwoFactorAuthenticatorDestroyerProcessor.should_receive(:new).and_return(processor)
+      processor.should_receive(:process) do |params, cookies, user_agent|
         params[:id].should == id
         cookies[:tgt].should == tgt
         user_agent.should == request.user_agent
