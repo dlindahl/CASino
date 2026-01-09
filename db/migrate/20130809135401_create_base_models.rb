@@ -1,4 +1,4 @@
-class CreateBaseModels < ActiveRecord::Migration
+class CreateBaseModels < ActiveRecord::Migration[4.2]
   def change
     if ActiveRecord::Base.connection.table_exists? 'login_tickets'
       raise "You are trying to run the base models migration on a not-yet migrated CASino 1.x installation.\n" \

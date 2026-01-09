@@ -21,8 +21,10 @@ class CASino::API::LoginCredentialAcceptorProcessor < CASino::Processor
     unless @authentication_result.nil?
       generate_ticket_granting_ticket
       callback_user_logged_in
+      true
     else
       callback_invalid_login_credentials
+      false
     end
   end
 

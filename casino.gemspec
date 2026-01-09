@@ -1,5 +1,5 @@
 # -*- encoding: utf-8 -*-
-$:.push File.expand_path('../lib', __FILE__)
+$:.push File.expand_path('lib', __dir__)
 require 'casino/version'
 
 Gem::Specification.new do |s|
@@ -23,21 +23,24 @@ Gem::Specification.new do |s|
     s.cert_chain  = ['casino-public_cert.pem']
   end
 
-  s.add_development_dependency 'capybara', '~> 2.1'
-  s.add_development_dependency 'rake', '~> 10.0'
-  s.add_development_dependency 'rspec', '~> 2.12'
-  s.add_development_dependency 'rspec-rails', '~> 2.0'
-  s.add_development_dependency 'sqlite3', '~> 1.3'
-  s.add_development_dependency 'factory_girl', '~> 4.1'
-  s.add_development_dependency 'webmock', '~> 1.9'
-  s.add_development_dependency 'coveralls', '~> 0.7'
+  s.required_ruby_version = '>= 2.7.0'
 
-  s.add_runtime_dependency 'rails', '~> 3.2.9'
-  s.add_runtime_dependency 'jquery-rails', '~> 2.1'
-  s.add_runtime_dependency 'http_accept_language', '~> 2.0.0.pre'
-  s.add_runtime_dependency 'addressable', '~> 2.3'
-  s.add_runtime_dependency 'terminal-table', '~> 1.4'
-  s.add_runtime_dependency 'useragent', '~> 0.4'
-  s.add_runtime_dependency 'faraday', '~> 0.8'
-  s.add_runtime_dependency 'rotp', '~> 1.4'
+  s.add_development_dependency 'capybara', '~> 2.18'
+  s.add_development_dependency 'rake', '~> 12.0'
+  s.add_development_dependency 'rspec', '~> 3.9'
+  s.add_development_dependency 'rspec-rails', '~> 3.9'
+  s.add_development_dependency 'rspec-its', '~> 1.3'
+  s.add_development_dependency 'sqlite3', '~> 1.3.13'
+  s.add_development_dependency 'factory_bot', '~> 4.11'
+  s.add_development_dependency 'webmock', '~> 3.8'
+  s.add_development_dependency 'simplecov', '~> 0.18'
+
+  s.add_runtime_dependency 'rails', '~> 4.2.11'
+  s.add_runtime_dependency 'jquery-rails', '~> 4.3'
+  s.add_runtime_dependency 'http_accept_language', '~> 2.1'
+  s.add_runtime_dependency 'addressable', '~> 2.7'
+  s.add_runtime_dependency 'terminal-table', '~> 1.8'
+  s.add_runtime_dependency 'useragent', '~> 0.16'
+  s.add_runtime_dependency 'faraday', '~> 0.17'
+  s.add_runtime_dependency 'rotp', '~> 4.0'
 end

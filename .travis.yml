@@ -2,5 +2,5 @@ language: ruby
 before_script:
   - "bundle exec rake"
 rvm:
-  - 1.9.3
-  - 2.0.0
+  - 2.7
+  - 3.0

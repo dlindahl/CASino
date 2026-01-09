@@ -1,4 +1,5 @@
 require 'active_support/configurable'
+require 'casino/authenticator'
 require 'casino/engine'
 
 module CASino

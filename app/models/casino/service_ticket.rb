@@ -1,7 +1,6 @@
 require 'addressable/uri'
 
 class CASino::ServiceTicket < ActiveRecord::Base
-  attr_accessible :ticket, :service, :issued_from_credentials
   validates :ticket, uniqueness: true
   belongs_to :ticket_granting_ticket
   before_destroy :send_single_sing_out_notification, if: :consumed?
@@ -16,7 +15,7 @@ class CASino::ServiceTicket < ActiveRecord::Base
   end
 
   def self.cleanup_consumed_hard
-    self.delete_all(['created_at < ? AND consumed = ?', (CASino.config.service_ticket[:lifetime_consumed].seconds * 2).ago, true])
+    self.delete_all(['created_at < ? AND consumed = ?', (CASino.config.service_ticket[:lifetime_consumed] * 2).seconds.ago, true])
   end
 
   def service_with_ticket_url
