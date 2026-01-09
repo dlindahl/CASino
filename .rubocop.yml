@@ -1,0 +1,42 @@
+plugins:
+  - rubocop-rspec
+  - rubocop-factory_bot
+
+AllCops:
+  TargetRubyVersion: 2.7
+  NewCops: disable  # Changed from enable to avoid compatibility issues
+  SuggestExtensions: false
+  Exclude:
+    - 'spec/dummy/**/*'
+    - 'vendor/**/*'
+    - '.bundle/**/*'
+    - 'db/schema.rb'
+    - 'bin/**/*'
+    - 'node_modules/**/*'
+
+# Allow old RSpec syntax (should/expect)
+RSpec:
+  Language:
+    Expectations:
+      - should
+      - should_not
+      - expect
+      - is_expected
+
+# Disable cops that conflict with old RSpec syntax
+RSpec/NoExpectationExample:
+  Enabled: false
+
+# Relax some strict RSpec cops for legacy codebase
+RSpec/ExampleLength:
+  Max: 15
+
+RSpec/SpecFilePathFormat:
+  Enabled: false
+
+# Don't require frozen string literals (Rails 4.2 doesn't benefit much)
+Style/FrozenStringLiteralComment:
+  Enabled: false
+
+FactoryBot/AttributeDefinedStatically:
+  Enabled: true
