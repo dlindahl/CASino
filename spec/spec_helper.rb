@@ -34,6 +34,18 @@ require 'webmock/rspec'
 
 require 'capybara/rails'
 
+# Fix ActionDispatch::Response Mutex initialization issue with Ruby 2.7+
+# Rails 4.2 recycles response objects in tests, but Ruby 2.7+ doesn't allow
+# re-initializing mutexes. Instead of patching, we disable recycling entirely.
+if RUBY_VERSION >= '2.7.0'
+  ActionController::TestResponse.class_eval do
+    def recycle!
+      # No-op: Don't recycle response objects to avoid re-initializing mutexes
+      # This is less efficient but avoids Ruby 2.7+ compatibility issues
+    end
+  end
+end
+
 ENGINE_RAILS_ROOT = File.join(File.dirname(__FILE__), '../')
 
 # Requires supporting ruby files with custom matchers and macros, etc,
