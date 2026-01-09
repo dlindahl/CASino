@@ -10,7 +10,8 @@ module CASino
           ValidationResult.new 'INVALID_AUTHENTICATOR', 'Authenticator does not exist or expired', :warn
         else
           totp = ROTP::TOTP.new(authenticator.secret)
-          if totp.verify_with_drift(otp, CASino.config.two_factor_authenticator[:drift])
+          drift = CASino.config.two_factor_authenticator[:drift]
+          if totp.verify(otp, drift_ahead: drift, drift_behind: drift)
             ValidationResult.new
           else
             ValidationResult.new 'INVALID_OTP', 'One-time password not valid', :warn
