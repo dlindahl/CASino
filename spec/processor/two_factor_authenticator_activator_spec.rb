@@ -58,7 +58,7 @@ describe CASino::TwoFactorAuthenticatorActivatorProcessor do
 
         context 'with a valid OTP' do
           before(:each) do
-            ROTP::TOTP.any_instance.should_receive(:verify_with_drift).with(otp, 30).and_return(true)
+            ROTP::TOTP.any_instance.should_receive(:verify).with(otp, drift_ahead: 30, drift_behind: 30).and_return(true)
           end
 
           it 'calls the `#two_factor_authenticator_activated` method an the listener' do
@@ -93,7 +93,7 @@ describe CASino::TwoFactorAuthenticatorActivatorProcessor do
 
         context 'with an invalid OTP' do
           before(:each) do
-            ROTP::TOTP.any_instance.should_receive(:verify_with_drift).with(otp, 30).and_return(false)
+            ROTP::TOTP.any_instance.should_receive(:verify).with(otp, drift_ahead: 30, drift_behind: 30).and_return(false)
           end
 
           it 'calls the `#invalid_one_time_password` method an the listener' do
