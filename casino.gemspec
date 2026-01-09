@@ -37,6 +37,8 @@ Gem::Specification.new do |s|
   s.add_development_dependency 'rubocop', '~> 1.72'
   s.add_development_dependency 'rubocop-rspec'
   s.add_development_dependency 'rubocop-factory_bot'
+  s.add_development_dependency 'sassc', '~> 2.0', '< 2.2'
+  s.add_development_dependency 'ffi', '~> 1.15', '< 1.17'
 
   s.add_runtime_dependency 'rails', '~> 4.2.11'
   s.add_runtime_dependency 'jquery-rails', '~> 4.3'

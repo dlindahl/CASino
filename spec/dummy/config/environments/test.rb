@@ -35,4 +35,11 @@ Dummy::Application.configure do
 
   # Print deprecation notices to the stderr
   config.active_support.deprecation = :stderr
+
+  # Configure assets for feature tests
+  config.assets.compile = true
+  config.assets.debug = false
+  config.assets.digest = false
+  config.assets.raise_runtime_errors = false
+  config.assets.check_precompiled_asset = false
 end
