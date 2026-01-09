@@ -1,10 +1,12 @@
 require 'spec_helper'
 
 describe CASino::SessionsController do
+  before { @routes = CASino::Engine.routes }
+
   describe 'GET "new"' do
     it 'calls the process method of the LoginCredentialRequestor' do
       CASino::LoginCredentialRequestorProcessor.any_instance.should_receive(:process)
-      get :new, use_route: :casino
+      get :new
     end
   end
 
@@ -13,7 +15,7 @@ describe CASino::SessionsController do
       CASino::LoginCredentialAcceptorProcessor.any_instance.should_receive(:process) do
         @controller.render nothing: true
       end
-      post :create, use_route: :casino
+      post :create
     end
   end
 
@@ -22,7 +24,7 @@ describe CASino::SessionsController do
       CASino::SecondFactorAuthenticationAcceptorProcessor.any_instance.should_receive(:process) do
         @controller.render nothing: true
       end
-      post :validate_otp, use_route: :casino
+      post :validate_otp
     end
   end
 
@@ -33,7 +35,7 @@ describe CASino::SessionsController do
         cookies.should == controller.cookies
         user_agent.should == request.user_agent
       end
-      get :logout, use_route: :casino
+      get :logout
     end
   end
 
@@ -41,7 +43,7 @@ describe CASino::SessionsController do
     it 'calls the process method of the SessionOverview processor' do
       CASino::TwoFactorAuthenticatorOverviewProcessor.any_instance.should_receive(:process)
       CASino::SessionOverviewProcessor.any_instance.should_receive(:process)
-      get :index, use_route: :casino
+      get :index
     end
   end
 
@@ -56,7 +58,7 @@ describe CASino::SessionsController do
         user_agent.should == request.user_agent
         @controller.render nothing: true
       end
-      delete :destroy, id:id, use_route: :casino
+      delete :destroy, id: id
     end
   end
 
@@ -65,7 +67,7 @@ describe CASino::SessionsController do
       CASino::OtherSessionsDestroyerProcessor.any_instance.should_receive(:process) do
         @controller.render nothing: true
       end
-      get :destroy_others, use_route: :casino
+      get :destroy_others
     end
   end
 end

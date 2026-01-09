@@ -1,10 +1,12 @@
 require 'spec_helper'
 
 describe CASino::TwoFactorAuthenticatorsController do
+  before { @routes = CASino::Engine.routes }
+
   describe 'GET "new"' do
     it 'calls the process method of the TwoFactorAuthenticatorRegistrator' do
       CASino::TwoFactorAuthenticatorRegistratorProcessor.any_instance.should_receive(:process)
-      get :new, use_route: :casino
+      get :new
     end
   end
 
@@ -13,7 +15,7 @@ describe CASino::TwoFactorAuthenticatorsController do
       CASino::TwoFactorAuthenticatorActivatorProcessor.any_instance.should_receive(:process) do
         @controller.render nothing: true
       end
-      post :create, use_route: :casino
+      post :create
     end
   end
 
@@ -28,7 +30,7 @@ describe CASino::TwoFactorAuthenticatorsController do
         user_agent.should == request.user_agent
         @controller.render nothing: true
       end
-      delete :destroy, id:id, use_route: :casino
+      delete :destroy, id: id
     end
   end
 end

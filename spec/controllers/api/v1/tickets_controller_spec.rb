@@ -1,6 +1,7 @@
 require 'spec_helper'
 
 describe CASino::API::V1::TicketsController do
+  before { @routes = CASino::Engine.routes }
 
   describe "POST /cas/v1/tickets" do
     context "with correct credentials" do
@@ -10,8 +11,7 @@ describe CASino::API::V1::TicketsController do
           @controller.user_logged_in_via_api "TGT-long-string"
         end
 
-        post :create, username: 'valid', password: 'valid', use_route: :casino
-      end
+        post :create, username: 'valid', password: 'valid'      end
 
       subject { response }
       its(:response_code) { should eq 201 }
@@ -25,8 +25,7 @@ describe CASino::API::V1::TicketsController do
           @controller.invalid_login_credentials_via_api
         end
 
-        post :create, username: 'invalid', password: 'invalid', use_route: :casino
-      end
+        post :create, username: 'invalid', password: 'invalid'      end
 
       subject { response }
       its(:response_code) { should eq 400 }
@@ -39,8 +38,7 @@ describe CASino::API::V1::TicketsController do
           @controller.service_not_allowed_via_api
         end
 
-        post :create, username: 'example', password: 'example', use_route: :casino
-      end
+        post :create, username: 'example', password: 'example'      end
 
       subject { response }
       its(:response_code) { should eq 400 }
@@ -56,8 +54,7 @@ describe CASino::API::V1::TicketsController do
           params.should == controller.params
           @controller.granted_service_ticket_via_api 'ST-1-VALIDSERVICETICKET'
         end
-        post :update, id: 'TGT-valid', service: 'http://example.org/', use_route: :casino
-      end
+        post :update, id: 'TGT-valid', service: 'http://example.org/'      end
 
       subject { response }
 
@@ -72,8 +69,7 @@ describe CASino::API::V1::TicketsController do
           params.should == controller.params
           @controller.invalid_ticket_granting_ticket_via_api
         end
-        post :update, id: 'TGT-invalid', service: 'http://example.org/', use_route: :casino
-      end
+        post :update, id: 'TGT-invalid', service: 'http://example.org/'      end
 
       subject { response }
 
@@ -88,8 +84,7 @@ describe CASino::API::V1::TicketsController do
           params.should == controller.params
           @controller.no_service_provided_via_api
         end
-        post :update, id:'TGT-valid', use_route: :casino
-      end
+        post :update, id:'TGT-valid'      end
 
       subject { response }
 
@@ -103,8 +98,7 @@ describe CASino::API::V1::TicketsController do
       CASino::API::LogoutProcessor.any_instance.should_receive(:process).with('TGT-fdsjfsdfjkalfewrihfdhfaie', request.user_agent) do
         @controller.user_logged_out_via_api
       end
-      post :destroy, id: 'TGT-fdsjfsdfjkalfewrihfdhfaie', use_route: :casino
-    end
+      post :destroy, id: 'TGT-fdsjfsdfjkalfewrihfdhfaie'    end
 
     subject { response }
 
