@@ -1,0 +1,14 @@
+{
+  "name": "casino",
+  "dockerComposeFile": "docker-compose.yml",
+  "service": "casino",
+  "workspaceFolder": "/workspaces/CASino",
+  "features": {
+    "ghcr.io/devcontainers-contrib/features/apt-get-packages:1": {
+      "packages": "vim,iputils-ping,iputils-tracepath,zsh,ssh,netcat,tmux"
+    },
+    "ghcr.io/devcontainers/features/common-utils": {
+      "upgradePackages": false
+    }
+  }
+}
