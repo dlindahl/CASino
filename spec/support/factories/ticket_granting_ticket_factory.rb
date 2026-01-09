@@ -6,10 +6,10 @@ FactoryBot.define do
     sequence :ticket do |n|
       "TGC-ticket#{n}"
     end
-    user_agent 'TestBrowser 1.0'
+    user_agent { 'TestBrowser 1.0' }
 
     trait :awaiting_two_factor_authentication do
-      awaiting_two_factor_authentication true
+      awaiting_two_factor_authentication { true }
     end
   end
 end
